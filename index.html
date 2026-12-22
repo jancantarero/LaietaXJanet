@@ -185,6 +185,21 @@ dialeg.onclick = () => {
   setTimeout(() => { dialeg.close(); dialeg.classList.remove('surt'); }, 450);
 };
 
+// Els marcs buits també s'amplien girant
+document.addEventListener('click', e => {
+  const foto = e.target.closest('.foto');
+  if (!foto || foto.querySelector('img') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const marc = foto.closest('.marc') || foto;
+  const costat = foto.closest('.costat');
+  const x = !costat ? 0 : costat.classList.contains('esq') ? 40 : -40;
+  marc.style.zIndex = 5;
+  marc.animate([
+    { transform: 'none' },
+    { transform: `translateX(${x}px) rotate(360deg) scale(1.6)`, offset: .5 },
+    { transform: 'rotate(360deg)' }
+  ], { duration: 1200, easing: 'ease-in-out' }).onfinish = () => marc.style.zIndex = '';
+});
+
 // Cors en fer clic
 document.addEventListener('click', e => {
   if (!e.clientX) return;
