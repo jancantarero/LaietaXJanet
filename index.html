@@ -61,6 +61,12 @@ main{width:100%;flex:1;display:flex;flex-direction:column}
 footer{margin-top:auto}
 .panell{margin-bottom:40px}
 body.amb-fotos{padding-left:calc(var(--costat) + 26px);padding-right:calc(var(--costat) + 26px)}
+dialog[open]{animation:none;overflow:visible}
+dialog img{display:block;width:min(92vw,700px);max-height:80vh;object-fit:contain;cursor:zoom-out}
+dialog[open] img{animation:gira .8s cubic-bezier(.22,1,.36,1) both}
+dialog.surt img{animation:desgira .45s ease-in both}
+@keyframes gira{from{opacity:0;transform:rotate(-360deg) scale(.2)}}
+@keyframes desgira{to{opacity:0;transform:rotate(180deg) scale(.2)}}
 </style>
 </head>
 <body>
@@ -174,7 +180,10 @@ function mostraCostats(id){
 }
 tabs.forEach(t => t.addEventListener('click', () => mostraCostats(t.dataset.p)));
 mostraCostats("coneixer");
-dialeg.onclick = () => dialeg.close();
+dialeg.onclick = () => {
+  dialeg.classList.add('surt');
+  setTimeout(() => { dialeg.close(); dialeg.classList.remove('surt'); }, 450);
+};
 
 // Cors en fer clic
 document.addEventListener('click', e => {
