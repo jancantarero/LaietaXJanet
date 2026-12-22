@@ -44,8 +44,17 @@ button:hover{transform:translateY(-3px)}
 .foto:hover img{transform:scale(1.07)}
 details[open] p{animation:entra .5s ease both}
 dialog[open]{animation:entra .4s ease}
-footer{margin-top:40px;font-family:"Dancing Script",cursive;font-size:1.4rem;line-height:1.5}
+footer{margin-top:40px;background:#150a1f;border-radius:18px;padding:20px;text-align:left;font-size:.95rem;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cor{display:none}}
+.panell{position:relative}
+:root{--costat:clamp(64px,17vw,210px)}
+body.amb-fotos{padding-left:calc(var(--costat) + 12px);padding-right:calc(var(--costat) + 12px)}
+.costat{position:fixed;top:0;bottom:0;width:var(--costat);display:none;flex-direction:column;justify-content:space-evenly}
+.costat.actiu{display:flex;animation:entra .6s ease both}
+.costat.esq{left:4px}.costat.dre{right:4px}
+.marc{background:#fff;padding:5px 5px 18px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.35);rotate:var(--gir)}
+.marc .foto{width:100%;border-radius:2px;border-color:#c9819a;background:#f6e9ee;color:#2a1638;font-size:.7rem}
+@media (max-width:700px){.comptador{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -58,15 +67,15 @@ footer{margin-top:40px;font-family:"Dancing Script",cursive;font-size:1.4rem;lin
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-p="coneixer">Ens vam conèixer</button>
     <button role="tab" aria-selected="false" data-p="parella">Parelleta</button>
-    <button role="tab" aria-selected="false" data-p="fotos">Fotos</button>
+    <button role="tab" aria-selected="false" data-p="fotos">Fotuuus</button>
     <button role="tab" aria-selected="false" data-p="coses">Coses nostres</button>
   </nav>
 
   <section class="panell actiu" id="coneixer">
     <h2>Han passat</h2>
-    <div class="comptador" data-des="2025-06-14T03:00:00+02:00"></div>
+    <div class="comptador" data-des="2025-06-14T02:00:00+02:00"></div>
     <h2>des que ens vam conèixer ✨</h2>
-    <p>14 de juny de 2025, a les 3 de la matinada</p>
+    <p>14 de juny de 2025, a les 2 de la matinada</p>
   </section>
 
   <section class="panell" id="parella">
@@ -77,7 +86,7 @@ footer{margin-top:40px;font-family:"Dancing Script",cursive;font-size:1.4rem;lin
   </section>
 
   <section class="panell" id="fotos">
-    <h2>Els nostres moments</h2>
+    <h2>Fotuuus</h2>
     <div class="galeria"></div>
   </section>
 
@@ -120,20 +129,45 @@ function actualitza(){
 actualitza();
 setInterval(actualitza, 1000);
 
-// Galeria: si la foto encara no hi és, es veu un espai buit
+// Fotos: si encara no hi són, es veu un espai buit
 const galeria = document.querySelector('.galeria');
 const dialeg = document.querySelector('dialog');
-fotos.forEach((nom, i) => {
+function creaFoto(nom, etiqueta){
   const b = document.createElement('button');
   b.className = 'foto';
   const img = new Image();
-  img.alt = "Foto " + (i + 1);
-  img.onerror = () => { b.textContent = "📷 Foto " + (i + 1); b.onclick = null; };
+  img.alt = etiqueta;
+  img.onerror = () => { b.textContent = "📷 " + etiqueta; };
   img.onload = () => b.onclick = () => { dialeg.querySelector('img').src = img.src; dialeg.showModal(); };
   img.src = "fotos/" + nom;
   b.append(img);
-  galeria.append(b);
+  return b;
+}
+fotos.forEach((nom, i) => galeria.append(creaFoto(nom, "Foto " + (i + 1))));
+
+// Collage: 2 fotos a cada costat de la pàgina
+["coneixer", "parella"].forEach(id => {
+  const girs = [-5, 4, 3, -4];
+  [["esq", [1, 3]], ["dre", [2, 4]]].forEach(([costat, numeros]) => {
+    const grup = document.createElement('div');
+    grup.className = 'costat ' + costat;
+    grup.dataset.de = id;
+    numeros.forEach(n => {
+      const marc = document.createElement('div');
+      marc.className = 'marc';
+      marc.style.setProperty('--gir', girs[n - 1] + 'deg');
+      marc.append(creaFoto(id + n + ".jpg", id + n));
+      grup.append(marc);
+    });
+    document.body.append(grup);
+  });
 });
+function mostraCostats(id){
+  document.querySelectorAll('.costat').forEach(c => c.classList.toggle('actiu', c.dataset.de === id));
+  document.body.classList.toggle('amb-fotos', id === "coneixer" || id === "parella");
+}
+tabs.forEach(t => t.addEventListener('click', () => mostraCostats(t.dataset.p)));
+mostraCostats("coneixer");
 dialeg.onclick = () => dialeg.close();
 
 // Cors en fer clic
