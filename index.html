@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laietaaa i jo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fons:#2a1638;--targeta:#3b2150;--text:#fff1f4;--rosa:#ff8fab;--groc:#ffd6a5;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--fons);color:var(--text);min-height:100vh;text-align:center;padding:32px 16px}
+main{max-width:640px;margin:auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.4rem,10vw,4rem);margin-bottom:24px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic;color:var(--groc);margin:16px 0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+button{font:700 1rem Nunito,sans-serif;background:none;color:var(--text);border:2px solid var(--rosa);border-radius:99px;padding:10px 18px;cursor:pointer}
+button[aria-selected="true"]{background:var(--rosa);color:var(--fons)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--groc);outline-offset:2px}
+.panell{display:none;background:var(--targeta);border-radius:28px;padding:28px 16px}
+.panell.actiu{display:block}
+.comptador{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.comptador b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(1.7rem,8vw,3.2rem);color:var(--rosa);font-variant-numeric:tabular-nums}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.foto{aspect-ratio:1;border:2px dashed var(--rosa);border-radius:18px;display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:0}
+.foto img{width:100%;height:100%;object-fit:cover}
+details{background:var(--fons);border-radius:14px;padding:14px 18px;margin-top:12px;text-align:left}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px;line-height:1.6}
+dialog{margin:auto;border:0;background:none;max-width:92vw}
+dialog img{max-width:100%;max-height:85vh;border-radius:14px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.cor{position:fixed;pointer-events:none;font-size:1.6rem;animation:puja 1.4s ease-out forwards}
+@keyframes puja{to{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cor{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Laietaaa i jo ❤️</h1>
+
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-p="coneixer">Ens vam conèixer</button>
+    <button role="tab" aria-selected="false" data-p="parella">Parelleta</button>
+    <button role="tab" aria-selected="false" data-p="fotos">Fotos</button>
+    <button role="tab" aria-selected="false" data-p="coses">Coses nostres</button>
+  </nav>
+
+  <section class="panell actiu" id="coneixer">
+    <h2>Han passat</h2>
+    <div class="comptador" data-des="2025-06-14T03:00:00+02:00"></div>
+    <h2>des que ens vam conèixer ✨</h2>
+    <p>14 de juny de 2025, a les 3 de la matinada</p>
+  </section>
+
+  <section class="panell" id="parella">
+    <h2>Fa</h2>
+    <div class="comptador" data-des="2026-07-25T20:00:00+02:00"></div>
+    <h2>que som una parelleta feliç 🥰</h2>
+    <p>25 de juliol de 2026, a les 8 del vespre</p>
+  </section>
+
+  <section class="panell" id="fotos">
+    <h2>Els nostres moments</h2>
+    <div class="galeria"></div>
+  </section>
+
+  <section class="panell" id="coses">
+    <h2>Obre'ls un per un</h2>
+    <details><summary>El dia que ens vam conèixer</summary><p>Escriu aquí com va anar aquella nit.</p></details>
+    <details><summary>El dia que vam començar</summary><p>Escriu aquí com va ser aquell 25 de juliol.</p></details>
+    <details><summary>Coses que m'encanten de tu</summary><p>Escriu aquí la teva llista.</p></details>
+    <details><summary>Plans que tenim pendents</summary><p>Escriu aquí els vostres plans.</p></details>
+  </section>
+</main>
+
+<dialog><img alt="Foto ampliada"></dialog>
+
+<script>
+// FOTOS: posa-les a la carpeta "fotos" amb aquests noms (o canvia els noms aquí)
+const fotos = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg"];
+
+// Pestanyes
+const tabs = document.querySelectorAll('[role="tab"]');
+tabs.forEach(t => t.onclick = () => {
+  tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('.panell').forEach(p => p.classList.toggle('actiu', p.id === t.dataset.p));
+});
+
+// Comptadors
+function actualitza(){
+  document.querySelectorAll('.comptador').forEach(c => {
+    const s = Math.max(0, Math.floor((Date.now() - new Date(c.dataset.des)) / 1000));
+    const parts = [
+      [Math.floor(s / 86400), "dies"],
+      [Math.floor(s / 3600) % 24, "hores"],
+      [Math.floor(s / 60) % 60, "minuts"],
+      [s % 60, "segons"]
+    ];
+    c.innerHTML = parts.map(([n, nom]) => `<div><b>${n}</b>${nom}</div>`).join("");
+  });
+}
+actualitza();
+setInterval(actualitza, 1000);
+
+// Galeria: si la foto encara no hi és, es veu un espai buit
+const galeria = document.querySelector('.galeria');
+const dialeg = document.querySelector('dialog');
+fotos.forEach((nom, i) => {
+  const b = document.createElement('button');
+  b.className = 'foto';
+  const img = new Image();
+  img.alt = "Foto " + (i + 1);
+  img.onerror = () => { b.textContent = "📷 Foto " + (i + 1); b.onclick = null; };
+  img.onload = () => b.onclick = () => { dialeg.querySelector('img').src = img.src; dialeg.showModal(); };
+  img.src = "fotos/" + nom;
+  b.append(img);
+  galeria.append(b);
+});
+dialeg.onclick = () => dialeg.close();
+
+// Cors en fer clic
+document.addEventListener('click', e => {
+  if (!e.clientX) return;
+  const c = document.createElement('span');
+  c.className = 'cor';
+  c.textContent = "💖";
+  c.style.left = e.clientX - 12 + "px";
+  c.style.top = e.clientY - 24 + "px";
+  document.body.append(c);
+  setTimeout(() => c.remove(), 1400);
+});
+</script>
+</body>
+</html>
