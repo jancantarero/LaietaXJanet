@@ -67,50 +67,172 @@ dialog[open] img{animation:gira .8s cubic-bezier(.22,1,.36,1) both}
 dialog.surt img{animation:desgira .45s ease-in both}
 @keyframes gira{from{opacity:0;transform:rotate(-360deg) scale(.2)}}
 @keyframes desgira{to{opacity:0;transform:rotate(180deg) scale(.2)}}
+nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.fletxa{width:46px;height:46px;padding:0;font-size:1.7rem;line-height:1}
+.nom{font:700 1.15rem Fraunces,Georgia,serif;color:var(--groc);min-height:3em;display:grid;place-items:center}
+.nom span.gira{animation:nom .6s cubic-bezier(.22,1,.36,1)}
+@keyframes nom{from{opacity:0;transform:perspective(300px) rotateX(-90deg)}}
+.punts{grid-column:1/-1;display:flex;justify-content:center;gap:8px}
+.punts button{width:10px;height:10px;padding:0;border-width:1px;transition:width .4s,background .4s}
+.punts button[aria-current="true"]{width:30px;background:var(--rosa)}
+.escenari{display:grid;perspective:1200px;overflow:hidden;padding:4px 0;margin-bottom:30px}
+.panell,.panell.actiu{display:block;grid-area:1/1;margin:0;animation:none;min-width:0;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s,visibility .8s}
+.panell{opacity:0;visibility:hidden;transform:translateX(75%) rotateY(-70deg) scale(.8)}
+.panell.abans{transform:translateX(-75%) rotateY(70deg) scale(.8)}
+.panell.actiu{opacity:1;visibility:visible;transform:none}
+.panell{align-self:start}
+
+body{background:linear-gradient(160deg,#160c24,#2c1640 55%,#140a1f) fixed;overflow-x:hidden;padding-top:120px}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,143,171,.45),transparent 28%),radial-gradient(circle at 70% 40%,rgba(150,120,255,.4),transparent 28%),radial-gradient(circle at 50% 75%,rgba(255,214,165,.28),transparent 26%);animation:orbita 30s linear infinite}
+@keyframes orbita{to{transform:rotate(360deg)}}
+.vidre,.panell,.marc,footer,.fletxa,details{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 45px rgba(0,0,0,.3)}
+.capsalera{position:fixed;top:10px;left:12px;right:12px;max-width:1100px;margin:auto;z-index:30;border-radius:28px;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.marca{font:700 1.4rem "Dancing Script",cursive;white-space:nowrap}
+.menu{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+.menu button{border:0;padding:8px 14px;font-size:.85rem;white-space:nowrap}
+.menu button[aria-current="true"]{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.nom{display:none}
+nav{grid-template-columns:auto 1fr auto}
+nav .punts{grid-column:2;grid-row:1}
+nav .fletxa:nth-of-type(2){grid-column:3;grid-row:1}
+.escenari{overflow:visible;perspective:1400px}
+.panell{position:relative;z-index:1;visibility:visible;pointer-events:none;opacity:.3;transform:translate3d(55%,0,-380px) rotateY(-50deg)}
+.panell.abans{transform:translate3d(-55%,0,-380px) rotateY(50deg)}
+.panell.darrere{z-index:0;opacity:.12;transform:translate3d(0,-20px,-700px)}
+.panell.actiu{z-index:2;opacity:1;pointer-events:auto;transform:none}
+.panell{transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s}
+main{position:relative;z-index:1}
+.costat{z-index:10;top:110px;pointer-events:none}
+.marc{pointer-events:auto;border-radius:18px;padding:8px}
+.marc .foto{border-radius:12px;background:rgba(255,255,255,.08);color:var(--text);border:1px dashed rgba(255,255,255,.4)}
+@media (max-width:700px){body{padding-top:140px}.costat{top:140px}.capsalera{justify-content:center}}
+html,body{overscroll-behavior-x:none}
+body{touch-action:pan-y;user-select:none}
+.menu{flex-wrap:wrap;justify-content:center}
+.menu .extra-boto{border:1px dashed var(--groc);color:var(--groc);margin-left:14px}
+.pista{opacity:.6;font-size:.85rem;margin-bottom:24px}
+.extres{position:fixed;inset:0;z-index:40;overflow-y:auto;padding:20px 16px 40px;background:rgba(20,10,31,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);touch-action:pan-y;opacity:0;visibility:hidden;transform:translateY(40px);transition:.5s}
+.extres.obert{opacity:1;visibility:visible;transform:none}
+.extra{max-width:640px;margin:18px auto;border-radius:28px;padding:24px 16px}
+@media (max-width:700px){body{padding-top:190px}.costat{top:190px}}
+.comptador b{display:flex!important;justify-content:center}
+.xifra{display:grid;overflow:hidden;line-height:1.25}
+.xifra i{grid-area:1/1;font-style:normal}
+.xifra .entra{animation:cau .55s cubic-bezier(.3,.9,.3,1) both}
+.xifra .surt{animation:marxa .55s cubic-bezier(.3,.9,.3,1) both}
+@keyframes cau{from{transform:translateY(-105%)}}
+@keyframes marxa{to{transform:translateY(105%)}}
+.marca{cursor:pointer}
+.resum ol{list-style:none;max-width:560px;margin:20px auto}
+.resum li{border-radius:26px;padding:22px 16px;margin-bottom:14px;animation:entra .7s ease both}
+.resum li b{display:block;font:700 clamp(2.4rem,12vw,4rem) Fraunces,Georgia,serif;color:var(--rosa);line-height:1.2}
+.resum li:nth-child(3n+2) b{color:var(--groc)}
+.resum li:nth-child(3n) b{color:#c3b1ff}
+.emoji{display:inline-block;font-style:normal}
+.extres.resum{display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .5s,transform .5s,visibility .5s,background-color .7s}
+.resum[data-tipus="coneix"]{background:linear-gradient(160deg,#10245c,#3f2a8c)}
+.resum[data-tipus="parella"]{background:linear-gradient(160deg,#b01e58,#f0636f)}
+.resum[data-tipus="final"]{background:#170c22}
+.barres{display:flex;gap:5px;width:100%;max-width:520px;margin:16px 0 12px}
+.barres span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.barres i{display:block;height:100%;width:0;background:#fff}
+.barres .fet i{width:100%}
+.barres .ara i{animation:omplir 6s linear forwards}
+@keyframes omplir{to{width:100%}}
+.diapo{flex:1;width:100%;max-width:520px;display:flex;align-items:center;justify-content:center}
+.diapo>div{width:100%}
+.diapo>div>*{animation:puja-text .8s cubic-bezier(.22,1,.36,1) both}
+.diapo>div>:nth-child(2){animation-delay:.2s}.diapo>div>:nth-child(3){animation-delay:.45s}.diapo>div>:nth-child(4){animation-delay:.65s}
+@keyframes puja-text{from{opacity:0;transform:translateY(50px) scale(.85)}}
+.diapo p{font-size:1.3rem;margin:12px 0}
+.diapo h3{font:700 clamp(2.6rem,11vw,4.2rem) Fraunces,Georgia,serif;line-height:1.15}
+.diapo>div>b{display:block;font:700 clamp(3rem,15vw,6rem) Fraunces,Georgia,serif}
+.diapo small{display:block;text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.bloc{border-radius:24px;padding:20px 14px;margin-top:16px;line-height:1.7}
+.bloc b{display:block;font:700 2.4rem Fraunces,Georgia,serif}
+.bloc.coneix{background:linear-gradient(160deg,#10245c,#3f2a8c)}
+.bloc.parella{background:linear-gradient(160deg,#b01e58,#f0636f)}
+.diapo{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.galeria{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 0}
+.analog{background:#f7f1e3;color:#3a2b25;padding:10px 10px 6px;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);text-align:center;cursor:pointer}
+.analog div{aspect-ratio:4/5;background:#2b2420;display:grid;place-items:center;font-size:1.8rem;overflow:hidden}
+.analog img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.05);pointer-events:none}
+.analog figcaption{font:700 1.3rem "Dancing Script",cursive;padding:8px 0}
+.galeria .analog{width:44%;max-width:200px;margin:-6px -4px;transition:transform .35s}
+.galeria .analog:nth-child(3n+1){rotate:-7deg}.galeria .analog:nth-child(3n+2){rotate:5deg;translate:0 18px}.galeria .analog:nth-child(3n){rotate:-2deg;translate:0 -6px}
+.galeria .analog:hover{transform:scale(1.08);position:relative;z-index:2}
+.visor{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden;background:rgba(15,7,24,.94);touch-action:pan-y;opacity:0;visibility:hidden;transition:.4s}
+.visor.obert{opacity:1;visibility:visible}
+.pila{display:grid;perspective:1200px;width:min(62vw,340px)}
+.pila .analog{grid-area:1/1;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s}
+.visor.mou .analog{transition:none}
+.pila{transition:scale .6s cubic-bezier(.22,1,.36,1)}
+.visor.zoom .tanca-visor,.visor.zoom .pista{opacity:0;pointer-events:none}
+.visor.zoom .analog:not(.centre){opacity:0!important}
+.visor.zoom{background:#0a040f}
 </style>
 </head>
-<body>
+<body class="amb-fotos">
+<div class="capsalera vidre">
+  <span class="marca">🤍 Laietaaa i Janeeet</span>
+  <div class="menu"></div>
+</div>
 <main>
   <header>
   <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Cor blanc"><path d="M50 88C20 66 6 50 6 32C6 18 17 9 29 9c9 0 17 5 21 13C54 14 62 9 71 9c12 0 23 9 23 23C94 50 80 66 50 88Z"/></svg>
   <h1>Laietaaa i Janeeet</h1>
   </header>
 
-  <nav role="tablist">
-    <button role="tab" aria-selected="true" data-p="coneixer">Ens vam conèixer</button>
-    <button role="tab" aria-selected="false" data-p="parella">Parelleta</button>
-    <button role="tab" aria-selected="false" data-p="fotos">Fotuuus</button>
-    <button role="tab" aria-selected="false" data-p="coses">Coses nostres</button>
+  <nav aria-label="Seccions">
+    <button class="fletxa" data-pas="-1" aria-label="Anterior">‹</button>
+    <div class="nom" aria-live="polite"><span></span></div>
+    <button class="fletxa" data-pas="1" aria-label="Següent">›</button>
+    <div class="punts"></div>
   </nav>
+  <div class="escenari">
 
   <section class="panell actiu" id="coneixer">
     <h2>Han passat</h2>
     <div class="comptador" data-des="2025-06-14T02:00:00+02:00"></div>
-    <h2>des que ens vam conèixer ✨</h2>
+    
+    <h2>des que ens vam conèixer <span class="emoji">✨</span></h2>
     <p>14 de juny de 2025, a les 2 de la matinada</p>
   </section>
 
   <section class="panell" id="parella">
     <h2>Fa</h2>
     <div class="comptador" data-des="2026-07-25T20:00:00+02:00"></div>
-    <h2>que som una parelleta feliç 🥰</h2>
+    
+    <h2>que som una parelleta feliç <span class="emoji">🥰</span></h2>
     <p>25 de juliol de 2026, a les 8 del vespre</p>
   </section>
+  </div>
+  <p class="pista">‹ llisca per canviar ›</p>
+  <footer>Desenvolupat pel teu janet amb ajuda del claude nomes per tuuuu, tatimuuu 🤍</footer>
+</main>
 
-  <section class="panell" id="fotos">
+<div class="extres" inert>
+  <button class="tanca">✕ Tornar</button>
+
+  <section class="vidre extra" id="fotos">
     <h2>Fotuuus</h2>
     <div class="galeria"></div>
   </section>
 
-  <section class="panell" id="coses">
+  <section class="vidre extra" id="coses">
     <h2>Obre'ls un per un</h2>
     <details><summary>El dia que ens vam conèixer</summary><p>Escriu aquí com va anar aquella nit.</p></details>
     <details><summary>El dia que vam començar</summary><p>Escriu aquí com va ser aquell 25 de juliol.</p></details>
     <details><summary>Coses que m'encanten de tu</summary><p>Escriu aquí la teva llista.</p></details>
     <details><summary>Plans que tenim pendents</summary><p>Escriu aquí els vostres plans.</p></details>
   </section>
-  <footer>Desenvolupat pel teu janet amb ajuda del claude nomes per tuuuu, tatimuuu 🤍</footer>
-</main>
+</div>
+
+<div class="extres resum" inert>
+  <button class="tanca">✕ Tornar</button>
+  <div class="barres"></div>
+  <div class="diapo"></div>
+</div>
 
 <dialog><img alt="Foto ampliada"></dialog>
 
@@ -118,25 +240,210 @@ dialog.surt img{animation:desgira .45s ease-in both}
 // FOTOS: posa-les a la carpeta "fotos" amb aquests noms (o canvia els noms aquí)
 const fotos = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg"];
 
-// Pestanyes
-const tabs = document.querySelectorAll('[role="tab"]');
-tabs.forEach(t => t.onclick = () => {
-  tabs.forEach(x => x.setAttribute('aria-selected', x === t));
-  document.querySelectorAll('.panell').forEach(p => p.classList.toggle('actiu', p.id === t.dataset.p));
+// Carrusel: només les dues seccions principals
+const panells = [...document.querySelectorAll('.escenari .panell')];
+const noms = ["Ens vam conèixer faaa...", "Som una parelleta feliç desde faaa..."];
+function boto(text, on, pare){
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.onclick = on;
+  document.querySelector(pare).append(b);
+  return b;
+}
+let actual = 0;
+const punts = noms.map((nom, i) => {
+  const b = boto("", () => mostra(i), '.punts');
+  b.setAttribute('aria-label', nom);
+  return b;
 });
+function mostra(i){
+  actual = ((i % 2) + 2) % 2;
+  panells.forEach((p, j) => {
+    p.classList.toggle('actiu', j === actual);
+    p.classList.toggle('abans', j < actual);
+    p.inert = j !== actual;
+  });
+  punts.forEach((b, j) => b.setAttribute('aria-current', j === actual));
+  extres(false);
+  resum(false);
+}
+
+// Extres, a part
+const capa = document.querySelector('.extres');
+function extres(obre){
+  capa.classList.toggle('obert', obre);
+  capa.inert = !obre;
+}
+const capaResum = document.querySelector('.resum');
+let diapos = [], index = 0;
+function resum(obre){
+  capaResum.classList.toggle('obert', obre);
+  capaResum.inert = !obre;
+  if (obre) { extres(false); omple(); ves(0); }
+  else capaResum.querySelector('.diapo').replaceChildren();
+}
+function omple(){
+  const ara = new Date();
+  const coneixer = new Date("2025-06-14T02:00:00+02:00");
+  const parella = new Date("2026-07-25T20:00:00+02:00");
+  const n = x => Math.floor(x).toLocaleString("ca-ES");
+  const t = ara - parella, c = ara - coneixer;
+  const capitol = (tipus, titol, text) => ({tipus, html:`<p>${titol}</p><h3>${text}</h3>`});
+  const xifra = (tipus, a, b, d) => ({tipus, html:`<small>${tipus === "coneix" ? "Des que ens coneixem" : "Com a parelleta"}</small><p>${a}</p><b>${b}</b><p>${d}</p>`});
+  diapos = [
+    capitol("coneix", "Capítol 1", "Quan ens vam conèixer"),
+    xifra("coneix", "Tot va començar fa", n(c / 864e5), "dies, el 14 de juny de 2025"),
+    xifra("coneix", "Ja fa", n(c / 6e4), "minuts que ens coneixem"),
+    xifra("coneix", "Abans de ser parella van passar", n((parella - coneixer) / 864e5), "dies"),
+    capitol("parella", "Capítol 2", "La parelleta feliç"),
+    xifra("parella", "Hem estat", n(t / 6e4), "minuts junts"),
+    xifra("parella", "Que són", n(t / 36e5), "hores de parelleta"),
+    xifra("parella", "Portem", n(t / 864e5), "dies junts, des del 25 de juliol de 2026"),
+    {tipus:"final", html:`<p>El nostre resum 🤍</p>
+      <div class="bloc coneix"><small>Ens coneixem</small><b>${n(c / 864e5)} dies</b>${n(c / 36e5)} hores · ${n(c / 6e4)} minuts<br>Des del 14/06/2025</div>
+      <div class="bloc parella"><small>Som parella</small><b>${n(t / 864e5)} dies</b>${n(t / 36e5)} hores · ${n(t / 6e4)} minuts<br>Des del 25/07/2026</div>`}
+  ];
+  capaResum.querySelector('.barres').innerHTML = diapos.map(() => "<span><i></i></span>").join("");
+}
+function ves(i){
+  index = ((i % diapos.length) + diapos.length) % diapos.length;
+  const d = diapos[index];
+  capaResum.dataset.tipus = d.tipus;
+  capaResum.scrollTop = 0;
+  capaResum.querySelector('.diapo').innerHTML = `<div>${d.html}</div>`;
+  capaResum.querySelectorAll('.barres span').forEach((b, j) => b.className = j < index ? "fet" : j === index ? "ara" : "");
+}
+capaResum.querySelector('.barres').addEventListener('animationend', () => {
+  if (capaResum.classList.contains('obert') && index < diapos.length - 1) ves(index + 1);
+});
+capaResum.addEventListener('click', e => {
+  if (!e.target.closest('button')) ves(index + (e.clientX < innerWidth / 3 ? -1 : 1));
+});
+document.querySelector('.resum .tanca').onclick = () => resum(false);
+boto("📊 Resum", () => resum(true), '.menu').className = 'extra-boto';
+document.querySelector('.marca').onclick = () => { extres(false); resum(false); };
+boto("✨ Extres", () => { resum(false); extres(true); }, '.menu').className = 'extra-boto';
+document.querySelector('.tanca').onclick = () => extres(false);
+document.querySelectorAll('.fletxa').forEach(b => b.onclick = () => mostra(actual + +b.dataset.pas));
+
+// Gestos: dit, ratolí, trackpad i teclat
+const lliure = () => !document.querySelector('.extres.obert') && !document.querySelector('dialog').open;
+const passa = pas => {
+  if (document.querySelector('dialog').open) return;
+  if (enVisor()) vesFoto(vi + pas);
+  else if (document.querySelector('.resum.obert')) ves(index + pas);
+  else if (lliure()) mostra(actual + pas);
+};
+document.addEventListener('keydown', e => {
+  if (e.key === "ArrowRight") passa(1);
+  if (e.key === "ArrowLeft") passa(-1);
+  if (e.key === "Escape") { if (enVisor()) { if (visor.classList.contains('zoom')) treuZoom(); else visor.classList.remove('obert'); } else { extres(false); resum(false); } }
+});
+// Arrossegament: la pàgina segueix el dit, el ratolí o el trackpad
+const esc = document.querySelector('.escenari');
+const diapo = () => document.querySelector('.resum .diapo');
+const enResum = () => document.querySelector('.resum.obert');
+const enDialeg = () => document.querySelector('dialog').open;
+let dx = 0, ample = 1;
+function mou(d){
+  ample = esc.clientWidth || 1;
+  dx = d;
+  if (enVisor()) {
+    ample = 300;
+    visor.classList.add('mou');
+    treuZoom();
+    const pos = vi - d / ample;
+    posiciona(pos);
+    return;
+  }
+  if (enResum()) {
+    diapo().style.transition = 'none';
+    diapo().style.transform = `translateX(${d}px)`;
+    return;
+  }
+  if (!lliure()) return;
+  const pos = actual - d / ample;
+  panells.forEach((p, j) => {
+    const k = volta(j - pos, 2), q = Math.abs(k);
+    p.style.transition = 'none';
+    p.style.visibility = 'visible';
+    p.style.transform = `translate3d(${k * 55}%,0,${-380 * q}px) rotateY(${-50 * k}deg)`;
+    p.style.opacity = Math.max(.15, 1 - .7 * q);
+    p.style.zIndex = q < .5 ? 2 : 1;
+  });
+}
+function deixa(forca){
+  let pas = Math.round(-dx / ample);
+  if (!pas && (Math.abs(dx) > ample * .28 || (forca && Math.abs(dx) > 60))) pas = dx < 0 ? 1 : -1;
+  if (forca > 1.2) pas += Math.sign(pas) * 2;
+  if (enVisor()) { vesFoto(vi + pas); dx = 0; return; }
+  panells.forEach(p => p.removeAttribute('style'));
+  diapo().removeAttribute('style');
+  if (pas) {
+    if (enResum()) ves(index + pas);
+    else if (lliure()) mostra(actual + pas);
+  }
+  dx = 0;
+}
+let x0 = null, y0 = 0, t0 = 0, arrossega = false, lliscat = false;
+document.addEventListener('pointerdown', e => {
+  lliscat = false;
+  if (enDialeg() || e.button > 0) return;
+  x0 = e.clientX; y0 = e.clientY; t0 = e.timeStamp; arrossega = false;
+});
+document.addEventListener('pointermove', e => {
+  if (x0 === null) return;
+  const x = e.clientX - x0, y = e.clientY - y0;
+  if (!arrossega && Math.abs(x) > 6 && Math.abs(x) > Math.abs(y)) arrossega = true;
+  if (arrossega) mou(x * (e.pointerType === 'mouse' ? .6 : .8));
+});
+function final(e){
+  if (x0 === null) return;
+  x0 = null;
+  if (!arrossega) return;
+  arrossega = false; lliscat = true;
+  const temps = e.timeStamp - t0;
+  deixa(e.pointerType !== 'mouse' && temps < 300 ? Math.abs(dx) / temps : 0);
+}
+document.addEventListener('pointerup', final);
+document.addEventListener('pointercancel', final);
+document.addEventListener('click', e => { if (lliscat) { e.stopPropagation(); e.preventDefault(); lliscat = false; } }, true);
+document.addEventListener('dragstart', e => e.preventDefault());
+let quiet, acumulat = 0;
+addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || enDialeg()) return;
+  e.preventDefault();
+  acumulat -= e.deltaX * .3;
+  mou(acumulat);
+  clearTimeout(quiet);
+  quiet = setTimeout(() => { deixa(0); acumulat = 0; }, 140);
+}, {passive:false});
+
+mostra(0);
 
 // Comptadors
 function actualitza(){
   document.querySelectorAll('.comptador').forEach(c => {
     const s = Math.max(0, Math.floor((Date.now() - new Date(c.dataset.des)) / 1000));
-    const parts = [
-      [Math.floor(s / 86400), "dies"],
-      [Math.floor(s / 3600) % 24, "hores"],
-      [Math.floor(s / 60) % 60, "minuts"],
-      [s % 60, "segons"]
-    ];
-    c.innerHTML = parts.map(([n, nom]) => `<div><b>${n}</b>${nom}</div>`).join("");
+    const valors = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    if (!c.children.length) c.innerHTML = ["dies","hores","minuts","segons"].map(nom => `<div><b></b>${nom}</div>`).join("");
+    c.querySelectorAll('b').forEach((b, i) => {
+      const text = String(valors[i]).padStart(i ? 2 : 1, "0");
+      while (b.children.length > text.length) b.lastChild.remove();
+      while (b.children.length < text.length) b.append(Object.assign(document.createElement('span'), {className:'xifra'}));
+      [...text].forEach((x, j) => roda(b.children[j], x));
+    });
   });
+}
+function roda(casella, x){
+  if (casella.dataset.v === x) return;
+  const abans = casella.dataset.v;
+  casella.dataset.v = x;
+  const nou = Object.assign(document.createElement('i'), {textContent:x});
+  if (abans === undefined) { casella.replaceChildren(nou); return; }
+  const vell = Object.assign(document.createElement('i'), {textContent:abans, className:'surt'});
+  nou.className = 'entra';
+  casella.replaceChildren(vell, nou);
 }
 actualitza();
 setInterval(actualitza, 1000);
@@ -155,31 +462,75 @@ function creaFoto(nom, etiqueta){
   b.append(img);
   return b;
 }
-fotos.forEach((nom, i) => galeria.append(creaFoto(nom, "Foto " + (i + 1))));
-
-// Collage: 2 fotos a cada costat de la pàgina
-["coneixer", "parella"].forEach(id => {
-  const girs = [-5, 4, 3, -4];
-  [["esq", [1, 3]], ["dre", [2, 4]]].forEach(([costat, numeros]) => {
-    const grup = document.createElement('div');
-    grup.className = 'costat ' + costat;
-    grup.dataset.de = id;
-    numeros.forEach(n => {
-      const marc = document.createElement('div');
-      marc.className = 'marc';
-      marc.style.setProperty('--gir', girs[n - 1] + 'deg');
-      marc.append(creaFoto(id + n + ".jpg", id + n));
-      grup.append(marc);
-    });
-    document.body.append(grup);
-  });
-});
-function mostraCostats(id){
-  document.querySelectorAll('.costat').forEach(c => c.classList.toggle('actiu', c.dataset.de === id));
-  document.body.classList.toggle('amb-fotos', id === "coneixer" || id === "parella");
+const visor = document.createElement('div');
+visor.className = 'visor';
+visor.innerHTML = '<button class="tanca-visor">✕ Tancar</button><div class="pila"></div><p class="pista">‹ llisca per passar les fotos ›</p>';
+document.body.append(visor);
+let vi = 0;
+function analogica(nom, i){
+  const marc = document.createElement('figure');
+  marc.className = 'analog';
+  marc.innerHTML = `<div><img src="fotos/${nom}" alt="Foto ${i + 1}"></div><figcaption>Foto ${i + 1}</figcaption>`;
+  marc.querySelector('img').onerror = e => e.target.replaceWith("📷");
+  return marc;
 }
-tabs.forEach(t => t.addEventListener('click', () => mostraCostats(t.dataset.p)));
-mostraCostats("coneixer");
+fotos.forEach((nom, i) => {
+  const petit = analogica(nom, i);
+  petit.tabIndex = 0;
+  petit.onclick = () => { visor.classList.add('obert'); vesFoto(i); };
+  petit.onkeydown = e => { if (e.key === "Enter") petit.click(); };
+  galeria.append(petit);
+  visor.querySelector('.pila').append(analogica(nom, i));
+});
+const volta = (d, n) => ((d + n / 2) % n + n) % n - n / 2;
+function posiciona(pos){
+  visor.querySelectorAll('.pila .analog').forEach((m, j) => {
+    const k = volta(j - pos, fotos.length), q = Math.abs(k);
+    m.style.transform = `translate3d(${k * 72}%,0,${-260 * q}px) rotateY(${-35 * k}deg) rotate(${j % 2 ? 3 : -3}deg)`;
+    m.style.opacity = q > 2 ? 0 : k < 0 ? Math.max(.2, 1 + k * .7) : Math.max(.3, 1 - k * .3);
+    m.style.zIndex = 10 - Math.round(q);
+    m.classList.toggle('centre', Math.round(q) === 0);
+  });
+}
+function vesFoto(i){
+  treuZoom();
+  vi = ((i % fotos.length) + fotos.length) % fotos.length;
+  visor.classList.remove('mou');
+  posiciona(vi);
+}
+function treuZoom(){
+  visor.classList.remove('zoom');
+  visor.querySelector('.pila').style.scale = '';
+}
+function ampliaFoto(m){
+  const pila = visor.querySelector('.pila');
+  visor.classList.add('zoom');
+  pila.style.scale = Math.min(innerWidth * .88 / m.offsetWidth, innerHeight * .88 / m.offsetHeight);
+}
+visor.querySelector('.tanca-visor').onclick = () => { treuZoom(); visor.classList.remove('obert'); };
+visor.onclick = e => {
+  if (e.target.closest('button')) return;
+  if (visor.classList.contains('zoom')) return treuZoom();
+  const m = e.target.closest('.analog');
+  if (!m) return;
+  const i = [...m.parentNode.children].indexOf(m);
+  i === vi ? ampliaFoto(m) : vesFoto(i);
+};
+const enVisor = () => visor.classList.contains('obert');
+
+// Collage fix: les mateixes fotos, sense recarregar-se
+[["esq", [1, 3], [-5, 3]], ["dre", [2, 4], [4, -4]]].forEach(([costat, numeros, girs]) => {
+  const grup = document.createElement('div');
+  grup.className = 'costat actiu ' + costat;
+  numeros.forEach((n, i) => {
+    const marc = document.createElement('div');
+    marc.className = 'marc';
+    marc.style.setProperty('--gir', girs[i] + 'deg');
+    marc.append(creaFoto("coneixer" + n + ".jpg", "coneixer" + n));
+    grup.append(marc);
+  });
+  document.body.append(grup);
+});
 dialeg.onclick = () => {
   dialeg.classList.add('surt');
   setTimeout(() => { dialeg.close(); dialeg.classList.remove('surt'); }, 450);
