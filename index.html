@@ -156,7 +156,7 @@ body{touch-action:pan-y;user-select:none}
 .galeria{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 0}
 .analog{background:#f7f1e3;color:#3a2b25;padding:10px 10px 6px;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);text-align:center;cursor:pointer}
 .analog div{aspect-ratio:4/5;background:#2b2420;display:grid;place-items:center;font-size:1.8rem;overflow:hidden}
-.analog img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.05);pointer-events:none}
+.analog img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .analog figcaption{font:700 1.3rem "Dancing Script",cursive;padding:8px 0}
 .galeria .analog{width:44%;max-width:200px;margin:-6px -4px;transition:transform .35s}
 .galeria .analog:nth-child(3n+1){rotate:-7deg}.galeria .analog:nth-child(3n+2){rotate:5deg;translate:0 18px}.galeria .analog:nth-child(3n){rotate:-2deg;translate:0 -6px}
@@ -182,6 +182,14 @@ body{touch-action:pan-y;user-select:none}
 .pila .analog{align-self:center}
 .galeria{align-items:center}
 .galeria .analog{margin:12px 2px}
+.pila .analog{will-change:transform,opacity;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.pila .analog{transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+.visor.mou .pila .analog{transition:none}
+.visor{background:#0f0718}
+body:has(.visor.obert)::before{animation-play-state:paused}
+body:has(.visor.obert) :is(main,.costat,.extres,.capsalera){visibility:hidden}
+.diapo>.carta{position:relative;padding-top:120px}
+.diapo>.carta>small:first-child,.diapo>.carta>p:first-child{position:absolute;top:24px;left:14px;right:14px;margin:0;padding:14px 10px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font:700 1.6rem/1.25 Fraunces,Georgia,serif;text-transform:none;letter-spacing:0}
 </style>
 </head>
 <body class="amb-fotos">
@@ -378,7 +386,8 @@ function mou(d){
     visor.classList.add('mou');
     treuZoom();
     const pos = vi - d / ample;
-    posiciona(pos);
+    cancelAnimationFrame(quadre);
+    quadre = requestAnimationFrame(() => posiciona(pos));
     return;
   }
   if (enResum()) {
@@ -483,7 +492,7 @@ function creaFoto(nom, etiqueta){
   img.alt = etiqueta;
   img.onerror = () => { b.textContent = "📷 " + etiqueta; };
   img.onload = () => b.onclick = () => { dialeg.querySelector('img').src = img.src; dialeg.showModal(); };
-  img.src = "fotos/" + nom;
+  img.src = nom;
   b.append(img);
   return b;
 }
@@ -495,7 +504,7 @@ let vi = 0;
 function analogica(nom, i){
   const marc = document.createElement('figure');
   marc.className = 'analog';
-  marc.innerHTML = `<div><img src="fotos/${nom}" alt="Foto ${i + 1}"></div><figcaption>${llocs[i]}</figcaption>`;
+  marc.innerHTML = `<div><img decoding="async" src="${nom}" alt="Foto ${i + 1}"></div><figcaption>${llocs[i]}</figcaption>`;
   marc.querySelector('img').onload = e => e.target.parentNode.style.aspectRatio = e.target.naturalWidth / e.target.naturalHeight;
   marc.querySelector('img').onerror = e => e.target.replaceWith("📷");
   return marc;
@@ -515,10 +524,13 @@ function posiciona(pos){
     m.style.transform = `translate3d(${k * 72}%,0,${-260 * q}px) rotateY(${-35 * k}deg) rotate(${j % 2 ? 3 : -3}deg)`;
     m.style.opacity = q > 2 ? 0 : k < 0 ? Math.max(.2, 1 + k * .7) : Math.max(.3, 1 - k * .3);
     m.style.zIndex = 10 - Math.round(q);
+    m.style.visibility = q > 2.5 ? 'hidden' : 'visible';
     m.classList.toggle('centre', Math.round(q) === 0);
   });
 }
+let quadre = 0;
 function vesFoto(i){
+  cancelAnimationFrame(quadre);
   treuZoom();
   vi = ((i % fotos.length) + fotos.length) % fotos.length;
   visor.classList.remove('mou');
