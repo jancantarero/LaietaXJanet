@@ -170,6 +170,18 @@ body{touch-action:pan-y;user-select:none}
 .visor.zoom .tanca-visor,.visor.zoom .pista{opacity:0;pointer-events:none}
 .visor.zoom .analog:not(.centre){opacity:0!important}
 .visor.zoom{background:#0a040f}
+.diapo{display:grid;align-items:stretch;perspective:1200px;margin-bottom:10px}
+.diapo>.carta{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;border-radius:28px;padding:24px 14px;min-height:65vh;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s}
+.diapo.mou>.carta{transition:none}
+.diapo>.carta:not(.activa)>*{animation:none}
+.carta.coneix{background:linear-gradient(160deg,#10245c,#3f2a8c)}
+.carta.parella{background:linear-gradient(160deg,#b01e58,#f0636f)}
+.carta.final{background:#241234}
+.extres.resum{overflow-x:hidden}
+.resum[data-tipus]{background:#120920}
+.pila .analog{align-self:center}
+.galeria{align-items:center}
+.galeria .analog{margin:12px 2px}
 </style>
 </head>
 <body class="amb-fotos">
@@ -238,7 +250,8 @@ body{touch-action:pan-y;user-select:none}
 
 <script>
 // FOTOS: posa-les a la carpeta "fotos" amb aquests noms (o canvia els noms aquí)
-const fotos = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg"];
+const fotos = Array.from({length:15}, (_, i) => `foto${i + 1}.jpg`);
+const llocs = ["Volpelleres", "La Mola", "La Mola", "La Mola", "Camp Nou", "Camp Nou", "Camp Nou", "Camp Nou", "A l’estadi", "A l’estadi", "A l’estadi", "Festa dels 18", "Festa dels 18", "Festa dels 18", "Sopar"];
 
 // Carrusel: només les dues seccions principals
 const panells = [...document.querySelectorAll('.escenari .panell')];
@@ -303,14 +316,25 @@ function omple(){
       <div class="bloc coneix"><small>Ens coneixem</small><b>${n(c / 864e5)} dies</b>${n(c / 36e5)} hores · ${n(c / 6e4)} minuts<br>Des del 14/06/2025</div>
       <div class="bloc parella"><small>Som parella</small><b>${n(t / 864e5)} dies</b>${n(t / 36e5)} hores · ${n(t / 6e4)} minuts<br>Des del 25/07/2026</div>`}
   ];
+  capaResum.querySelector('.diapo').innerHTML = diapos.map(d => `<div class="carta ${d.tipus}">${d.html}</div>`).join("");
   capaResum.querySelector('.barres').innerHTML = diapos.map(() => "<span><i></i></span>").join("");
+}
+function posicionaResum(pos){
+  capaResum.querySelectorAll('.carta').forEach((c, j) => {
+    const k = volta(j - pos, diapos.length), q = Math.abs(k);
+    c.style.transform = `translate3d(${k * 75}%,0,${-380 * q}px) rotateY(${-50 * k}deg)`;
+    c.style.opacity = Math.max(0, 1 - .65 * q);
+    c.style.zIndex = 10 - Math.round(q);
+  });
 }
 function ves(i){
   index = ((i % diapos.length) + diapos.length) % diapos.length;
   const d = diapos[index];
   capaResum.dataset.tipus = d.tipus;
   capaResum.scrollTop = 0;
-  capaResum.querySelector('.diapo').innerHTML = `<div>${d.html}</div>`;
+  capaResum.querySelector('.diapo').classList.remove('mou');
+  posicionaResum(index);
+  capaResum.querySelectorAll('.carta').forEach((c, j) => c.classList.toggle('activa', j === index));
   capaResum.querySelectorAll('.barres span').forEach((b, j) => b.className = j < index ? "fet" : j === index ? "ara" : "");
 }
 capaResum.querySelector('.barres').addEventListener('animationend', () => {
@@ -347,6 +371,7 @@ const enDialeg = () => document.querySelector('dialog').open;
 let dx = 0, ample = 1;
 function mou(d){
   ample = esc.clientWidth || 1;
+  if (!enVisor() && !enResum()) d *= 2.2;
   dx = d;
   if (enVisor()) {
     ample = 300;
@@ -357,8 +382,8 @@ function mou(d){
     return;
   }
   if (enResum()) {
-    diapo().style.transition = 'none';
-    diapo().style.transform = `translateX(${d}px)`;
+    diapo().classList.add('mou');
+    posicionaResum(index - d / ample);
     return;
   }
   if (!lliure()) return;
@@ -377,11 +402,10 @@ function deixa(forca){
   if (!pas && (Math.abs(dx) > ample * .28 || (forca && Math.abs(dx) > 60))) pas = dx < 0 ? 1 : -1;
   if (forca > 1.2) pas += Math.sign(pas) * 2;
   if (enVisor()) { vesFoto(vi + pas); dx = 0; return; }
+  if (enResum()) { ves(index + pas); dx = 0; return; }
   panells.forEach(p => p.removeAttribute('style'));
-  diapo().removeAttribute('style');
   if (pas) {
-    if (enResum()) ves(index + pas);
-    else if (lliure()) mostra(actual + pas);
+    if (lliure()) mostra(actual + pas);
   }
   dx = 0;
 }
@@ -415,6 +439,7 @@ addEventListener('wheel', e => {
   e.preventDefault();
   acumulat -= e.deltaX * .3;
   mou(acumulat);
+  if (!enVisor() && !enResum() && Math.abs(dx) >= ample) { deixa(0); acumulat = 0; }
   clearTimeout(quiet);
   quiet = setTimeout(() => { deixa(0); acumulat = 0; }, 140);
 }, {passive:false});
@@ -470,7 +495,8 @@ let vi = 0;
 function analogica(nom, i){
   const marc = document.createElement('figure');
   marc.className = 'analog';
-  marc.innerHTML = `<div><img src="fotos/${nom}" alt="Foto ${i + 1}"></div><figcaption>Foto ${i + 1}</figcaption>`;
+  marc.innerHTML = `<div><img src="fotos/${nom}" alt="Foto ${i + 1}"></div><figcaption>${llocs[i]}</figcaption>`;
+  marc.querySelector('img').onload = e => e.target.parentNode.style.aspectRatio = e.target.naturalWidth / e.target.naturalHeight;
   marc.querySelector('img').onerror = e => e.target.replaceWith("📷");
   return marc;
 }
