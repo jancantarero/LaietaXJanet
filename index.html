@@ -189,6 +189,7 @@ body{touch-action:pan-y;user-select:none}
 .diapo>.carta{position:relative;padding-top:120px}
 .diapo>.carta>small:first-child,.diapo>.carta>p:first-child{position:absolute;top:24px;left:14px;right:14px;margin:0;padding:14px 10px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font:700 1.6rem/1.25 Fraunces,Georgia,serif;text-transform:none;letter-spacing:0}
 .extres{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.visor:not(.obert),.visor:not(.obert) *{pointer-events:none!important}
 </style>
 </head>
 <body class="amb-fotos">
@@ -523,7 +524,7 @@ function posiciona(pos){
     m.style.transform = `translate3d(${k * 72}%,0,${-260 * q}px) rotateY(${-35 * k}deg) rotate(${j % 2 ? 3 : -3}deg)`;
     m.style.opacity = q > 2 ? 0 : k < 0 ? Math.max(.2, 1 + k * .7) : Math.max(.3, 1 - k * .3);
     m.style.zIndex = 10 - Math.round(q);
-    m.style.visibility = q > 2.5 ? 'hidden' : 'visible';
+    m.style.visibility = q > 2.5 ? 'hidden' : '';
     m.classList.toggle('centre', Math.round(q) === 0);
   });
 }
